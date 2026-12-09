@@ -1,0 +1,11 @@
+{
+  "name": "premiere-quickclip",
+  "version": "0.9.0",
+  "private": true,
+  "description": "Unofficial Adobe Premiere Pro CEP extension: export selected clips one file each and capture PNG frames from an Alt+right-click menu.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/host.test.cjs tests/menu.test.cjs tests/panel.test.cjs tests/background.test.cjs",
+    "test:helper": "node tests/helper-smoke.cjs"
+  }
+}

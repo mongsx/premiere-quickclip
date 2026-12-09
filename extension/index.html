@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'">
+<title>QuickClip</title><link rel="stylesheet" href="panel.css"></head>
+<body><header><div class="brand">QUICKCLIP <span>0.9.0</span></div><h1>선택하고, 각각 출력.</h1><p>선택한 클립을 개별 파일로 내보냅니다.</p></header><main>
+<section class="selection"><div class="eyebrow">현재 선택</div><strong id="selection">타임라인을 확인하는 중…</strong><p id="selectionDetail">함께 선택한 연결 오디오 포함</p></section>
+<button id="export" class="primary" disabled>선택 클립 각각 내보내기 ↗</button>
+<div class="captures" aria-label="PNG 캡처">
+<button id="captureCurrent" disabled>현재 장면 캡처</button>
+<button id="captureFirst" disabled>선택 클립 첫 프레임 캡처</button>
+</div><p class="hint">PNG · 시퀀스 해상도 · 아래 저장 폴더에 저장<br>현재 장면은 합성 화면, 첫 프레임은 클립마다 따로 저장합니다.</p>
+<p id="menuStatus" class="hint" role="status">Alt+우클릭 연결 준비 중</p><p class="hint">프리미어에서 Alt를 누른 채 우클릭하면 위 세 기능을 실행할 수 있습니다. 이 창을 닫아도 사용할 수 있습니다. 프리미어를 켜면 자동으로 연결됩니다.</p>
+<p id="summary" class="summary"></p><div id="status" role="status" aria-live="polite">연결 중</div>
+<div class="actions"><button id="openEncoder">Media Encoder 열기</button><button id="openFolder">저장 폴더 열기</button></div>
+<p class="hint">영상 출력은 Media Encoder에서 확인하세요. PNG 캡처는 프리미어가 직접 저장합니다.</p>
+<details id="settings"><summary>출력 설정</summary>
+<label for="folder">저장 폴더</label><div class="fieldrow"><input id="folder" type="text"><button id="browseFolder" aria-label="저장 폴더 선택">선택</button></div>
+<label for="presetMode">영상 출력 프리셋</label>
+<select id="presetMode" aria-describedby="presetHelp">
+  <option value="landscape">가로형 · 1920 × 1080</option>
+  <option value="portrait" selected>세로형 · 1080 × 1920</option>
+  <option value="sequence">소스 일치 · 적응형 높은 비트레이트</option>
+  <option value="custom">사용자 지정 크기</option>
+  <option id="fileOption" value="file" hidden>별도 EPR 파일</option>
+</select>
+<div id="customSize" class="dimensions" hidden>
+  <div><label for="customWidth">너비 (px)</label><input id="customWidth" type="number" min="16" max="16384" step="2" inputmode="numeric" value="1920"></div>
+  <span aria-hidden="true">×</span>
+  <div><label for="customHeight">높이 (px)</label><input id="customHeight" type="number" min="16" max="8192" step="2" inputmode="numeric" value="1080"></div>
+</div>
+<div id="filePreset" hidden><label for="preset">선택한 EPR 파일</label><input type="text" id="preset" readonly></div>
+<p id="presetHelp" class="hint">가로형·세로형·사용자 지정은 H.264 30fps입니다. 소스 일치는 현재 시퀀스의 해상도와 프레임률을 따릅니다.</p>
+<button id="browsePreset" class="textbutton">별도 EPR 파일 불러오기…</button>
+<label for="pattern">자동 파일명</label><input id="pattern" type="text" value="{clip}_{date}_{time}_{counter}">
+<p class="hint">{clip} 클립명 · {sequence} 시퀀스명<br>{date} 날짜 · {time} 시각 · {counter} 순번</p>
+<p class="hint">캡처는 Adobe 설치본의 PNG 시스템 프리셋(Match Source)을 한 프레임용으로 복사해 사용합니다. 현재 장면은 재생 헤드 위치, 첫 프레임은 각 영상 클립의 잘린 시작점을 기준으로 합니다. 오디오만 선택한 항목은 캡처하지 않습니다.</p>
+<button id="save" class="secondary">설정 저장</button>
+<p class="hint">클립별 효과·속도·화면 위치를 유지합니다. 선택하지 않은 다른 클립과 캡션 트랙은 제외됩니다.</p>
+<p class="hint">AME에 있던 다른 대기 작업도 시작될 수 있습니다. 출력이 끝날 때까지 프리미어와 프로젝트를 유지하세요.</p>
+<button id="openLogs" class="textbutton">진단 로그 열기</button>
+</details></main><footer>클립마다 별도 파일 · 기존 파일 덮어쓰기 없음</footer><script src="bridge.js"></script><script src="service.js"></script><script src="menu.js"></script><script src="panel.js"></script></body></html>

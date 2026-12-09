@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic test fixture written for QuickClip's tests. It only mimics the identifying fields of the Adobe H.264
+     "Match Source - Adaptive High Bitrate" system preset that QuickClip reads from the user's own Adobe installation.
+     It is not a copy of an Adobe file and cannot be used as a real preset. -->
+<PremiereData Version="3">
+	<PresetName>Match Source - Adaptive High Bitrate</PresetName>
+	<PresetComments>Fixture for Adobe {YEAR}</PresetComments>
+	<ExporterFileType>1211250228</ExporterFileType>
+	<PresetID>9bb57b43-b3d1-448f-bdb0-4c5e3dcf9749</PresetID>
+	<DoAudio>true</DoAudio>
+	<DoVideo>true</DoVideo>
+	<DoCaptions>true</DoCaptions>
+	<ExporterParam ObjectID="2" Version="1">
+		<ParamValue>true</ParamValue>
+		<ParamIdentifier>ADBEVideoMatchSource</ParamIdentifier>
+	</ExporterParam>
+</PremiereData>

@@ -1,0 +1,29 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Node unit tests
+        run: npm test
+      - name: Build the helper from source
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File helper-src\build.ps1
+      - name: Helper smoke test
+        run: npm run test:helper
+      - name: Installer tests (temporary folders only)
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File tests\installer.test.ps1 -PackageRoot "$PWD"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          powershell -NoProfile -ExecutionPolicy Bypass -File tests\update-locks.test.ps1 -PackageRoot "$PWD"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

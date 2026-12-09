@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic test fixture written for QuickClip's tests. It only mimics the identifying fields of the Adobe
+     "PNG Sequence (Match Source)" system preset that QuickClip reads from the user's own Adobe installation.
+     It is not a copy of an Adobe file and cannot be used as a real preset. -->
+<PremiereData Version="3">
+	<PresetName>PNG Sequence (Match Source)</PresetName>
+	<PresetComments>Fixture</PresetComments>
+	<ExporterFileType>1347307296</ExporterFileType>
+	<PresetID>60b0a48e-364c-405c-90a0-9a072898cc25</PresetID>
+	<DoAudio>false</DoAudio>
+	<DoVideo>true</DoVideo>
+	<DoCaptions>true</DoCaptions>
+	<ExporterParam ObjectID="9" Version="1">
+		<ParamValue>true</ParamValue>
+		<ParamIdentifier>ADBEVideoMatchSource</ParamIdentifier>
+	</ExporterParam>
+	<ExporterParam ObjectID="10" Version="1">
+		<ParamValue>1920</ParamValue>
+		<ParamIdentifier>ADBEVideoWidth</ParamIdentifier>
+	</ExporterParam>
+	<ExporterParam ObjectID="11" Version="1">
+		<ParamValue>1080</ParamValue>
+		<ParamIdentifier>ADBEVideoHeight</ParamIdentifier>
+	</ExporterParam>
+	<ExporterParam ObjectID="12" Version="1">
+		<ParamValue>true</ParamValue>
+		<ParamIdentifier>ADBEStillSequence</ParamIdentifier>
+	</ExporterParam>
+</PremiereData>

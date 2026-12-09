@@ -1,0 +1,3 @@
+# Keep every file byte-for-byte as committed (no CRLF/LF conversion on checkout or "Download ZIP"):
+# the installer verifies extension files against the SHA-256 values in package-files.json.
+* -text

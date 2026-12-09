@@ -1,0 +1,46 @@
+[
+    {
+        "path":  "CSXS/manifest.xml",
+        "sha256":  "dc7b70726721f0ee12caab248ca0accaecaea8c1a8e0ccd3593a45f96349ebb4"
+    },
+    {
+        "path":  "host.jsx",
+        "sha256":  "449c60e2115eaab71f1d9be8137f46f403981769db4783565f88b28f6250fa60"
+    },
+    {
+        "path":  "index.html",
+        "sha256":  "2bc547b31c7742b2ab18166bec2b0d92af51a6449a95278624547eba7891c8ba"
+    },
+    {
+        "path":  "panel.js",
+        "sha256":  "112f2cf67582c7dd72fce3815972e31e2e754e4acc77c40ee57e3eaba289b463"
+    },
+    {
+        "path":  "panel.css",
+        "sha256":  "3c86bbf9a0645dbcd2266f94c07cc90d36225b30becc50221eb7ab2b5344504f"
+    },
+    {
+        "path":  "menu.js",
+        "sha256":  "2edfd214aafc3029486cba8ae704288858300d476f0e8e33aee6b54420e9aa74"
+    },
+    {
+        "path":  "bridge.js",
+        "sha256":  "13ec21fdcc93a414fb71059ea838f89e95eb9d147a805676ae783858496bac06"
+    },
+    {
+        "path":  "service.js",
+        "sha256":  "e3227d395eb62d3dba6107d4fa2dbbaf5d55a72a16fc13dacbe370560cb42997"
+    },
+    {
+        "path":  "ui.js",
+        "sha256":  "02cdb6f756a44b1aa0554db7e357e3a14bd9d8aef14287fb85fa7eacd7844d1b"
+    },
+    {
+        "path":  "ui.html",
+        "sha256":  "200fdee31f8b9ad894455cf1663d5996c983ad16f6887c8dfc2b9c969433c07f"
+    },
+    {
+        "path":  "presets/9-16_30fps.epr",
+        "sha256":  "ad9e6e69cfcc80fb25af54ad168adbc18f23a8494be7ed7b0c875206ac3d3e0f"
+    }
+]

@@ -1,0 +1,11 @@
+# Helper build output (built from helper-src on each user's machine; never committed)
+build/
+*.exe
+*.dll
+*.pdb
+# Logs and local test leftovers
+*.log
+*.jsonl
+node_modules/
+.DS_Store
+Thumbs.db
