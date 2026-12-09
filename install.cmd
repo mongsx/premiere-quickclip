@@ -5,7 +5,7 @@ set "qcPowerShell=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
 pushd "%~dp0" 2>nul
 if errorlevel 1 (
   echo.
-  echo Cannot open the QuickClip package folder. Copy the QuickClip folder to a local drive (for example Downloads) and run install.cmd there.
+  echo Cannot open the QuickClip package folder. Copy the QuickClip folder to a local drive, for example Downloads, and run install.cmd there.
   pause
   exit /b 1
 )
