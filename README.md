@@ -68,6 +68,15 @@ reg delete "HKCU\Software\Adobe\CSXS.12" /v PlayerDebugMode /f
 
 Turning it off stops Premiere from loading QuickClip (and other unsigned extensions).
 
+### Antivirus, EDR and SmartScreen warnings
+
+The installer compiles `helper-src\QuickClipMenu.cs` on your PC with the Windows `csc.exe`, started from PowerShell.
+The result is an **unsigned** `QuickClipMenu.exe` in `%APPDATA%` that sets a global low-level mouse hook while
+Premiere Pro runs. Microsoft Defender, company EDR tools or SmartScreen may warn about this or block it. The complete
+source is in `helper-src`; you can review it and build it yourself (see
+[Building the helper yourself](#building-the-helper-yourself)).
+On a company PC, check your IT policy before installing.
+
 ## Update
 
 Download the new version and run **`update.cmd`** (same as `install.cmd`). Only changed files are replaced, a backup is
@@ -267,6 +276,11 @@ QuickClip은 Windows용 **비공식** Adobe Premiere Pro 확장 프로그램입�
 프로그램을 모두** Premiere가 불러옵니다. 신뢰하는 확장만 설치하세요. 끄려면 `uninstall.cmd -ResetPlayerDebugMode`
 (QuickClip이 처음 바꾸기 전 값으로 복원) 또는 `reg delete "HKCU\Software\Adobe\CSXS.12" /v PlayerDebugMode /f`를
 실행합니다. 끄면 QuickClip도 더 이상 로드되지 않습니다.
+
+**백신·EDR·SmartScreen 경고:** 설치기는 PowerShell에서 Windows의 `csc.exe`로 `helper-src\QuickClipMenu.cs`를 PC에서
+직접 컴파일합니다. 그 결과물은 `%APPDATA%`에 놓이는 **서명되지 않은** `QuickClipMenu.exe`이며, Premiere Pro가 실행되는
+동안 전역 저수준 마우스 후크를 설정합니다. 그래서 Microsoft Defender, 회사의 EDR 도구, SmartScreen이 경고하거나 차단할
+수 있습니다. 전체 소스는 `helper-src`에 있으니 직접 검토하고 빌드할 수 있습니다. 회사 PC라면 설치 전에 IT 정책을 확인하세요.
 
 **제거:** Premiere Pro와 Media Encoder를 종료한 뒤 `uninstall.cmd`(확장 폴더만 제거)를 실행합니다.
 `-RemoveData`를 붙이면 로그·보조 프로그램 교환 폴더·설치 백업도 지우고, `-ResetPlayerDebugMode`를 붙이면 위 레지스트리
